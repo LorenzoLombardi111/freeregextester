@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regex for Beginners — Learn Regular Expressions Free | freeregextester.app</title>
+<meta name="description" content="Learn regex from scratch with simple examples. Understand patterns, character classes, and quantifiers with freeregextester.app.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#faf9f6">
+<link rel="canonical" href="https://freeregextester.app/pages/regex-for-beginners.html">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<meta property="og:title" content="Regex for Beginners — Learn Regular Expressions Free | freeregextester.app">
+<meta property="og:description" content="Learn regex from scratch with simple examples. Understand patterns, character classes, and quantifiers with freeregextester.app.">
+<meta property="og:image" content="https://freeregextester.app/og-image.svg">
+<meta property="og:url" content="https://freeregextester.app/pages/regex-for-beginners.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Regex for Beginners — Learn Regular Expressions Free | freeregextester.app">
+<meta name="twitter:description" content="Learn regex from scratch with simple examples. Understand patterns, character classes, and quantifiers with freeregextester.app.">
+<meta name="twitter:image" content="https://freeregextester.app/og-image.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Regex for Beginners — Learn Regular Expressions Free",
+  "description": "Learn regex from scratch with simple examples. Understand patterns, character classes, and quantifiers with freeregextester.app.",
+  "author": {"@type": "Organization", "name": "freeregextester.app"},
+  "publisher": {"@type": "Organization", "name": "freeregextester.app"},
+  "mainEntityOfPage": "https://freeregextester.app/pages/regex-for-beginners.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the best way to learn regex as a beginner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start by learning the basic building blocks: literal characters, character classes like \\d and \\w, and quantifiers like + and *. Then practice by testing simple patterns in freeregextester.app with real text. Hands-on experimentation is the fastest way to build regex confidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to install anything to practice regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. freeregextester.app runs entirely in your browser. Just open the site, type a pattern, paste some test text, and see matches highlighted in real time. No downloads, no sign-up, no installation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the dot (.) mean in regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The dot matches any single character except a newline. For example, the pattern c.t matches cat, cot, cut, and c3t. If you need to match a literal dot, escape it with a backslash: \\."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between * and + in regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The asterisk (*) matches zero or more of the preceding element, while plus (+) matches one or more. For example, a* matches an empty string, a, aa, and aaa. But a+ requires at least one a, so it matches a, aa, and aaa but not an empty string."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I match digits in regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use \\d to match any single digit (0-9). To match multiple digits, combine it with a quantifier: \\d+ matches one or more digits. For example, \\d{3} matches exactly three digits like 123 or 456."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is regex the same in every programming language?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not exactly. Most languages share core syntax, but there are differences in advanced features like lookbehinds, Unicode support, and named groups. freeregextester.app uses the JavaScript regex engine, which is the standard for web development."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeregextester.app/"},
+    {"@type": "ListItem", "position": 2, "name": "Regex for Beginners", "item": "https://freeregextester.app/pages/regex-for-beginners.html"}
+  ]
+}
+</script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf9f6;
+  --surface: #f4f2ee;
+  --border: #e8e4dd;
+  --text-primary: #1a1917;
+  --text-secondary: #6b6760;
+  --text-muted: #9e9b96;
+  --accent: #C49A2A;
+  --accent-hover: #A8831F;
+  --accent-text: #ffffff;
+  --destructive: #c0392b;
+  --success: #27ae60;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+}
+
+html.dark {
+  --bg: #141412;
+  --surface: #1e1c1a;
+  --border: #2e2b27;
+  --text-primary: #f0ede8;
+  --text-secondary: #9e9b96;
+  --text-muted: #6b6760;
+  --accent: #D4A835;
+  --accent-hover: #C49A2A;
+  --accent-text: #ffffff;
+  --success: #2ecc71;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: "Lora", serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle .sun, html.dark .theme-toggle .moon { display: inline; }
+.theme-toggle .moon, html.dark .theme-toggle .sun { display: none; }
+html.dark .theme-toggle .moon { display: inline; }
+
+.breadcrumb {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 12px 24px;
+}
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--accent);
+}
+
+.code-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+.code-block .label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 8px;
+}
+.code-block .match {
+  color: var(--success);
+  font-weight: 500;
+}
+
+ul, ol {
+  margin: 0 0 16px 24px;
+  color: var(--text-secondary);
+}
+li {
+  margin-bottom: 8px;
+}
+
+.cta-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  text-align: center;
+  margin: 48px 0;
+}
+.cta-box h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+.cta-box p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.cta-btn:hover { background: var(--accent-hover); }
+
+.faq-section { margin-top: 48px; }
+.faq-section details {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.faq-section summary {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-section summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+.faq-section details[open] summary::after {
+  content: "\2212";
+}
+.faq-section summary::-webkit-details-marker { display: none; }
+.faq-section .faq-answer {
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.cross-links {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.cross-links h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.cross-links a {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 20px;
+  margin-bottom: 8px;
+}
+.cross-links a:hover { text-decoration: underline; }
+
+.suite-badge {
+  position: fixed;
+  bottom: 40px;
+  right: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  z-index: 90;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  header { padding: 0 16px; }
+  main { padding: 24px 16px 64px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; }
+  .cta-box { padding: 24px 16px; }
+  .suite-badge span.full { display: none; }
+  .suite-badge span.short { display: inline; }
+}
+@media (min-width: 769px) {
+  .suite-badge span.short { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="brand">freeregextester.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <span class="sun">&#9788;</span>
+    <span class="moon">&#9790;</span>
+  </button>
+</header>
+
+<nav class="breadcrumb">
+  <a href="/">Home</a> &rsaquo; Regex for Beginners
+</nav>
+
+<main>
+  <h1>Regex for Beginners — Learn Regular Expressions</h1>
+
+  <p>Regular expressions look intimidating at first. A pattern like <code>^[\w.-]+@[\w.-]+\.\w{2,}$</code> can seem like random punctuation. But regex is built from simple, logical pieces, and once you understand those pieces, you can read and write patterns confidently. This guide covers the fundamentals you need to start using regex today, and you can practice every example live in freeregextester.app.</p>
+
+  <h2>What is a regular expression?</h2>
+
+  <p>A regular expression (regex) is a sequence of characters that defines a search pattern. Programmers use regex to find, match, extract, and replace text within strings. Instead of searching for an exact word, regex lets you describe what you are looking for using rules and wildcards.</p>
+
+  <p>For example, instead of searching for the exact string "cat," you can write a pattern that matches "cat," "bat," and "hat" all at once: <code>[cbh]at</code>. The square brackets define a character class that matches any one of the letters inside.</p>
+
+  <div class="code-block">
+    <span class="label">Pattern</span>
+    [cbh]at<br><br>
+    <span class="label">Test String</span>
+    The <span class="match">cat</span> sat on a <span class="match">hat</span> near a <span class="match">bat</span>
+  </div>
+
+  <p>You can try this pattern right now in freeregextester.app to see the matches highlighted in real time.</p>
+
+  <h2>What are the basic regex building blocks?</h2>
+
+  <p>Every regex pattern is built from a small set of building blocks. Once you learn these, you can combine them to match almost any text pattern:</p>
+
+  <ul>
+    <li><code>.</code> — Matches any single character except a newline</li>
+    <li><code>\d</code> — Matches any digit (0-9)</li>
+    <li><code>\w</code> — Matches any word character (letters, digits, underscore)</li>
+    <li><code>\s</code> — Matches any whitespace (space, tab, newline)</li>
+    <li><code>[abc]</code> — Matches any one character in the brackets</li>
+    <li><code>[^abc]</code> — Matches any character NOT in the brackets</li>
+    <li><code>*</code> — Matches zero or more of the preceding element</li>
+    <li><code>+</code> — Matches one or more of the preceding element</li>
+    <li><code>?</code> — Matches zero or one of the preceding element</li>
+    <li><code>{n}</code> — Matches exactly n of the preceding element</li>
+    <li><code>^</code> — Matches the start of a line</li>
+    <li><code>$</code> — Matches the end of a line</li>
+  </ul>
+
+  <div class="code-block">
+    <span class="label">Pattern</span>
+    \d{3}-\d{4}<br><br>
+    <span class="label">Test String</span>
+    Call me at <span class="match">555-1234</span> or <span class="match">800-5678</span>
+  </div>
+
+  <h2>How do I match email addresses with regex?</h2>
+
+  <p>Matching email addresses is one of the most common regex tasks. A basic email pattern looks like this:</p>
+
+  <div class="code-block">
+    <span class="label">Pattern</span>
+    [\w.-]+@[\w.-]+\.\w{2,}<br><br>
+    <span class="label">Test String</span>
+    Contact <span class="match">john@example.com</span> or <span class="match">jane.doe@work.co.uk</span>
+  </div>
+
+  <p>Here is how it breaks down: <code>[\w.-]+</code> matches one or more word characters, dots, or hyphens (the username). The <code>@</code> matches the literal at symbol. Then <code>[\w.-]+</code> matches the domain name, <code>\.</code> matches a literal dot, and <code>\w{2,}</code> matches two or more word characters for the top-level domain.</p>
+
+  <p>Paste this pattern into freeregextester.app to test it against your own email strings.</p>
+
+  <h2>How do I test my regex patterns?</h2>
+
+  <p>The fastest way to test regex is to use a live tester like freeregextester.app. Type your pattern in the regex input, paste your test text below, and see matches highlighted instantly. There is no delay because everything runs locally in your browser using JavaScript's native regex engine.</p>
+
+  <p>Start with simple patterns and gradually add complexity. For example, begin with a literal string, then add character classes, then quantifiers. Testing each step lets you see exactly what each piece of your pattern does. freeregextester.app also shows capture groups, so you can verify that your parenthesized groups are extracting the right substrings.</p>
+
+  <div class="cta-box">
+    <h3>Practice regex right now</h3>
+    <p>Open freeregextester.app and start testing patterns with instant visual feedback. No sign-up needed.</p>
+    <a href="/" class="cta-btn">Open Regex Tester</a>
+  </div>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>What is the best way to learn regex as a beginner?</summary>
+      <div class="faq-answer">Start by learning the basic building blocks: literal characters, character classes like \d and \w, and quantifiers like + and *. Then practice by testing simple patterns in freeregextester.app with real text. Hands-on experimentation is the fastest way to build regex confidence.</div>
+    </details>
+
+    <details>
+      <summary>Do I need to install anything to practice regex?</summary>
+      <div class="faq-answer">No. freeregextester.app runs entirely in your browser. Just open the site, type a pattern, paste some test text, and see matches highlighted in real time. No downloads, no sign-up, no installation.</div>
+    </details>
+
+    <details>
+      <summary>What does the dot (.) mean in regex?</summary>
+      <div class="faq-answer">The dot matches any single character except a newline. For example, the pattern c.t matches cat, cot, cut, and c3t. If you need to match a literal dot, escape it with a backslash: \.</div>
+    </details>
+
+    <details>
+      <summary>What is the difference between * and + in regex?</summary>
+      <div class="faq-answer">The asterisk (*) matches zero or more of the preceding element, while plus (+) matches one or more. For example, a* matches an empty string, a, aa, and aaa. But a+ requires at least one a, so it matches a, aa, and aaa but not an empty string.</div>
+    </details>
+
+    <details>
+      <summary>How do I match digits in regex?</summary>
+      <div class="faq-answer">Use \d to match any single digit (0-9). To match multiple digits, combine it with a quantifier: \d+ matches one or more digits. For example, \d{3} matches exactly three digits like 123 or 456.</div>
+    </details>
+
+    <details>
+      <summary>Is regex the same in every programming language?</summary>
+      <div class="faq-answer">Not exactly. Most languages share core syntax, but there are differences in advanced features like lookbehinds, Unicode support, and named groups. freeregextester.app uses the JavaScript regex engine, which is the standard for web development.</div>
+    </details>
+  </section>
+
+  <div class="cross-links">
+    <h3>More Free Tools</h3>
+    <a href="https://freejsonformatter.app">Free JSON Formatter</a>
+    <a href="https://freebase64.app">Free Base64 Encoder</a>
+    <a href="https://freecodebeautify.app">Free Code Beautifier</a>
+  </div>
+</main>
+
+<div class="suite-badge">
+  <span class="full">by freesuite.app</span>
+  <span class="short">freesuite.app</span>
+</div>
+
+<footer>
+  &copy; freeregextester.app
+  <div class="more-tools-placeholder"></div>
+</footer>
+
+<script>
+(function() {
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const stored = localStorage.getItem('suite_theme');
+  if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    html.classList.add('dark');
+  }
+  toggle.addEventListener('click', function() {
+    html.classList.toggle('dark');
+    localStorage.setItem('suite_theme', html.classList.contains('dark') ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# freeregextester.app
+
+> Free online regex tester with live matching, highlighting, and match details. Test regular expressions instantly in your browser.
+
+## What it does
+freeregextester.app is a free, browser-based regex tester. Write a regular expression, paste a test string, and see matches highlighted in real time. Full match details show capture groups, named groups, and character positions. Supports JavaScript regex syntax with g, i, m, s, u flags. Quick reference panel for common patterns.
+
+## Key facts
+- 100% free, no sign-up required
+- Works offline (PWA)
+- Privacy-first: zero tracking, no cookies, no analytics
+- JavaScript RegExp engine (lookaheads, lookbehinds, named groups, Unicode)
+- Real-time match highlighting
+- Capture group and named group display
+- Quick reference with clickable pattern insertion
+- State saved to localStorage between sessions
+- Part of the Freesuite collection (freesuite.app)
+
+## Features
+- Live regex matching with highlighted results
+- Toggle flags: global (g), case-insensitive (i), multiline (m), dotAll (s), unicode (u)
+- Match details panel with position, value, and groups
+- Quick reference grid with 20 common patterns
+- Click reference to insert into pattern
+- Clear button to reset everything
+- Dark mode toggle (synced across Freesuite tools)
+- Responsive layout for mobile
+
+## Comparisons
+- vs regex101.com: freeregextester.app is ad-free with zero tracking, regex101 uses ads and cookies
+- vs regexr.com: freeregextester.app has a cleaner UI with no clutter, regexr has more features but is heavier
+- vs RegExPal: freeregextester.app works offline and saves state, RegExPal does not
+
+## Related tools
+- freejsonformatter.app — JSON Formatter
+- freebase64.app — Base64 Encoder/Decoder
+- freecodebeautify.app — Code Beautifier
+
+## Pages
+- [Home — Free Regex Tester](https://freeregextester.app/): Main regex testing tool
+- [vs regex101](https://freeregextester.app/pages/vs-regex101.html): Comparison with regex101.com
+- [vs Regexr](https://freeregextester.app/pages/vs-regexr.html): Comparison with regexr.com
+- [Regex for Beginners](https://freeregextester.app/pages/regex-for-beginners.html): Beginner's guide to regular expressions
+- [How to Write Regex](https://freeregextester.app/pages/how-to-write-regex.html): Step-by-step regex writing guide
+- [Best Free Regex Tester 2026](https://freeregextester.app/pages/best-free-regex-tester-2026.html): Why freeregextester.app is the best option
+
+## Full Content
+For the complete text content of all pages, see [llms-full.txt](https://freeregextester.app/llms-full.txt).
+
+## URL
+https://freeregextester.app/

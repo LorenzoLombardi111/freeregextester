@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Write Regex — Step-by-Step Guide | freeregextester.app</title>
+<meta name="description" content="Learn how to write regex patterns step by step. Common patterns, capture groups, and debugging tips with freeregextester.app.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#faf9f6">
+<link rel="canonical" href="https://freeregextester.app/pages/how-to-write-regex.html">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<meta property="og:title" content="How to Write Regex — Step-by-Step Guide | freeregextester.app">
+<meta property="og:description" content="Learn how to write regex patterns step by step. Common patterns, capture groups, and debugging tips with freeregextester.app.">
+<meta property="og:image" content="https://freeregextester.app/og-image.svg">
+<meta property="og:url" content="https://freeregextester.app/pages/how-to-write-regex.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Write Regex — Step-by-Step Guide | freeregextester.app">
+<meta name="twitter:description" content="Learn how to write regex patterns step by step. Common patterns, capture groups, and debugging tips with freeregextester.app.">
+<meta name="twitter:image" content="https://freeregextester.app/og-image.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Write Regex — Step-by-Step Guide",
+  "description": "Learn how to write regex patterns step by step. Common patterns, capture groups, and debugging tips with freeregextester.app.",
+  "author": {"@type": "Organization", "name": "freeregextester.app"},
+  "publisher": {"@type": "Organization", "name": "freeregextester.app"},
+  "mainEntityOfPage": "https://freeregextester.app/pages/how-to-write-regex.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I start writing a regex pattern from scratch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Begin by identifying exactly what you want to match. Write down literal examples, then look for the shared structure. Replace variable parts with regex syntax: \\d for digits, \\w for word characters, [a-z] for lowercase letters. Test each piece incrementally in freeregextester.app."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the most useful regex patterns to memorize?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The most commonly used patterns are: \\d+ for numbers, [\\w.-]+@[\\w.-]+\\.\\w{2,} for emails, https?://\\S+ for URLs, \\b\\w+\\b for whole words, and ^\\s+|\\s+$ for trimming whitespace. These cover the majority of everyday regex tasks."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do capture groups work in regex?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Capture groups use parentheses to isolate parts of a match for extraction. For example, (\\d{4})-(\\d{2})-(\\d{2}) matches a date like 2026-04-09 and captures the year, month, and day separately. You can reference these groups in replacements or in your code."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my regex not matching what I expect?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common issues include forgetting to escape special characters like dots and parentheses, using greedy quantifiers when you need lazy ones, and missing anchors like ^ and $. Paste your pattern into freeregextester.app to see exactly what it matches and refine it step by step."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between greedy and lazy matching?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Greedy quantifiers (*, +) match as much text as possible. Lazy quantifiers (*?, +?) match as little as possible. For example, given the text <b>bold</b>, the greedy pattern <.*> matches the entire string, while <.*?> matches just <b> and </b> separately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test regex online without installing anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. freeregextester.app runs entirely in your browser with zero installation. Type a pattern, paste test text, and see results instantly. It works offline as a PWA and never sends your data to any server."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeregextester.app/"},
+    {"@type": "ListItem", "position": 2, "name": "How to Write Regex", "item": "https://freeregextester.app/pages/how-to-write-regex.html"}
+  ]
+}
+</script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf9f6;
+  --surface: #f4f2ee;
+  --border: #e8e4dd;
+  --text-primary: #1a1917;
+  --text-secondary: #6b6760;
+  --text-muted: #9e9b96;
+  --accent: #C49A2A;
+  --accent-hover: #A8831F;
+  --accent-text: #ffffff;
+  --destructive: #c0392b;
+  --success: #27ae60;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+}
+
+html.dark {
+  --bg: #141412;
+  --surface: #1e1c1a;
+  --border: #2e2b27;
+  --text-primary: #f0ede8;
+  --text-secondary: #9e9b96;
+  --text-muted: #6b6760;
+  --accent: #D4A835;
+  --accent-hover: #C49A2A;
+  --accent-text: #ffffff;
+  --success: #2ecc71;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: "Lora", serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle .sun, html.dark .theme-toggle .moon { display: inline; }
+.theme-toggle .moon, html.dark .theme-toggle .sun { display: none; }
+html.dark .theme-toggle .moon { display: inline; }
+
+.breadcrumb {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 12px 24px;
+}
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--accent);
+}
+
+.code-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+.code-block .label {
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 8px;
+}
+.code-block .match {
+  color: var(--success);
+  font-weight: 500;
+}
+
+ul, ol {
+  margin: 0 0 16px 24px;
+  color: var(--text-secondary);
+}
+li {
+  margin-bottom: 8px;
+}
+
+.pattern-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+}
+.pattern-table th,
+.pattern-table td {
+  padding: 10px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.pattern-table th {
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.pattern-table td {
+  color: var(--text-secondary);
+}
+.pattern-table code {
+  font-size: 12px;
+}
+
+.cta-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  text-align: center;
+  margin: 48px 0;
+}
+.cta-box h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+.cta-box p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.cta-btn:hover { background: var(--accent-hover); }
+
+.faq-section { margin-top: 48px; }
+.faq-section details {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.faq-section summary {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-section summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+.faq-section details[open] summary::after {
+  content: "\2212";
+}
+.faq-section summary::-webkit-details-marker { display: none; }
+.faq-section .faq-answer {
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.cross-links {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.cross-links h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.cross-links a {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 20px;
+  margin-bottom: 8px;
+}
+.cross-links a:hover { text-decoration: underline; }
+
+.suite-badge {
+  position: fixed;
+  bottom: 40px;
+  right: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  z-index: 90;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  header { padding: 0 16px; }
+  main { padding: 24px 16px 64px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; }
+  .pattern-table { font-size: 12px; }
+  .pattern-table th, .pattern-table td { padding: 8px 10px; }
+  .cta-box { padding: 24px 16px; }
+  .suite-badge span.full { display: none; }
+  .suite-badge span.short { display: inline; }
+}
+@media (min-width: 769px) {
+  .suite-badge span.short { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="brand">freeregextester.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <span class="sun">&#9788;</span>
+    <span class="moon">&#9790;</span>
+  </button>
+</header>
+
+<nav class="breadcrumb">
+  <a href="/">Home</a> &rsaquo; How to Write Regex
+</nav>
+
+<main>
+  <h1>How to Write Regular Expressions — Free Guide</h1>
+
+  <p>Writing regex patterns becomes straightforward once you have a systematic approach. Instead of guessing at syntax, you can build patterns piece by piece, test each addition, and arrive at exactly the match you need. This guide walks you through the process from blank pattern to working regex, with practical examples you can test in freeregextester.app.</p>
+
+  <h2>How do I write a regex pattern from scratch?</h2>
+
+  <p>Start with the concrete. Look at the strings you want to match and identify the parts that stay the same versus the parts that change. The static parts become literal characters in your pattern. The variable parts become regex syntax.</p>
+
+  <p>Here is a step-by-step example. Suppose you want to match phone numbers like 555-123-4567:</p>
+
+  <ol>
+    <li>The format is three digits, a dash, three digits, a dash, four digits</li>
+    <li>Write the digit parts: <code>\d{3}</code> for three digits, <code>\d{4}</code> for four</li>
+    <li>Add the literal dashes: <code>\d{3}-\d{3}-\d{4}</code></li>
+    <li>Test it in freeregextester.app with sample phone numbers</li>
+  </ol>
+
+  <div class="code-block">
+    <span class="label">Pattern</span>
+    \d{3}-\d{3}-\d{4}<br><br>
+    <span class="label">Test String</span>
+    Call <span class="match">555-123-4567</span> or <span class="match">800-555-9012</span> for info
+  </div>
+
+  <h2>What are the most common regex patterns?</h2>
+
+  <p>These patterns cover the vast majority of everyday regex tasks. Bookmark this table or test each one in freeregextester.app to see them in action.</p>
+
+  <table class="pattern-table">
+    <thead>
+      <tr>
+        <th>Use Case</th>
+        <th>Pattern</th>
+        <th>Example Match</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Numbers</td>
+        <td><code>\d+</code></td>
+        <td>42, 1000, 7</td>
+      </tr>
+      <tr>
+        <td>Email</td>
+        <td><code>[\w.-]+@[\w.-]+\.\w{2,}</code></td>
+        <td>user@example.com</td>
+      </tr>
+      <tr>
+        <td>URL</td>
+        <td><code>https?://\S+</code></td>
+        <td>https://example.com/path</td>
+      </tr>
+      <tr>
+        <td>Whole word</td>
+        <td><code>\bword\b</code></td>
+        <td>"word" but not "swordfish"</td>
+      </tr>
+      <tr>
+        <td>IP address</td>
+        <td><code>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}</code></td>
+        <td>192.168.1.1</td>
+      </tr>
+      <tr>
+        <td>Date (YYYY-MM-DD)</td>
+        <td><code>\d{4}-\d{2}-\d{2}</code></td>
+        <td>2026-04-09</td>
+      </tr>
+      <tr>
+        <td>Hex color</td>
+        <td><code>#[0-9a-fA-F]{6}\b</code></td>
+        <td>#C49A2A</td>
+      </tr>
+      <tr>
+        <td>Trim whitespace</td>
+        <td><code>^\s+|\s+$</code></td>
+        <td>Leading/trailing spaces</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>How do I use capture groups in regex?</h2>
+
+  <p>Capture groups let you extract specific parts of a match. Wrap any part of your pattern in parentheses, and the regex engine will save that sub-match separately. This is essential for parsing structured text.</p>
+
+  <div class="code-block">
+    <span class="label">Pattern</span>
+    (\d{4})-(\d{2})-(\d{2})<br><br>
+    <span class="label">Test String</span>
+    Date: <span class="match">2026-04-09</span><br>
+    Group 1: 2026 &nbsp; Group 2: 04 &nbsp; Group 3: 09
+  </div>
+
+  <p>You can also use named capture groups for clarity: <code>(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})</code>. This makes your code more readable when you access the captured values. Test capture groups visually in freeregextester.app to verify they grab the right substrings.</p>
+
+  <h2>How do I debug regex that isn't matching?</h2>
+
+  <p>When your regex does not match what you expect, follow this debugging process:</p>
+
+  <ol>
+    <li><strong>Simplify:</strong> Strip your pattern down to the most basic version and verify it matches. Then add pieces back one at a time.</li>
+    <li><strong>Check escaping:</strong> Characters like <code>.</code>, <code>(</code>, <code>)</code>, <code>[</code>, <code>{</code>, <code>*</code>, <code>+</code>, <code>?</code>, <code>^</code>, <code>$</code>, and <code>\</code> have special meaning. If you want a literal match, escape with backslash.</li>
+    <li><strong>Check quantifiers:</strong> <code>*</code> matches zero or more (including nothing). <code>+</code> requires at least one. <code>?</code> makes the preceding element optional.</li>
+    <li><strong>Check anchors:</strong> If you use <code>^</code> and <code>$</code>, make sure your flags include multiline if testing multi-line strings.</li>
+    <li><strong>Check greedy vs lazy:</strong> If your pattern matches too much text, try adding <code>?</code> after quantifiers to make them lazy.</li>
+  </ol>
+
+  <p>Using freeregextester.app to debug is the fastest approach. You see matches update in real time as you modify the pattern, so you can isolate exactly where the issue lies.</p>
+
+  <h2>What is the fastest way to test regex online?</h2>
+
+  <p>freeregextester.app processes patterns instantly in your browser with zero server roundtrips. Open the app, type your regex, paste your test string, and see highlighted matches immediately. Because it runs locally, there is no latency even on slow connections, and it works offline as a PWA. No sign-up, no ads, no tracking.</p>
+
+  <div class="cta-box">
+    <h3>Write and test regex now</h3>
+    <p>Build patterns step by step with instant visual feedback in freeregextester.app.</p>
+    <a href="/" class="cta-btn">Open Regex Tester</a>
+  </div>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>How do I start writing a regex pattern from scratch?</summary>
+      <div class="faq-answer">Begin by identifying exactly what you want to match. Write down literal examples, then look for the shared structure. Replace variable parts with regex syntax: \d for digits, \w for word characters, [a-z] for lowercase letters. Test each piece incrementally in freeregextester.app.</div>
+    </details>
+
+    <details>
+      <summary>What are the most useful regex patterns to memorize?</summary>
+      <div class="faq-answer">The most commonly used patterns are: \d+ for numbers, [\w.-]+@[\w.-]+\.\w{2,} for emails, https?://\S+ for URLs, \b\w+\b for whole words, and ^\s+|\s+$ for trimming whitespace. These cover the majority of everyday regex tasks.</div>
+    </details>
+
+    <details>
+      <summary>How do capture groups work in regex?</summary>
+      <div class="faq-answer">Capture groups use parentheses to isolate parts of a match for extraction. For example, (\d{4})-(\d{2})-(\d{2}) matches a date like 2026-04-09 and captures the year, month, and day separately. You can reference these groups in replacements or in your code.</div>
+    </details>
+
+    <details>
+      <summary>Why is my regex not matching what I expect?</summary>
+      <div class="faq-answer">Common issues include forgetting to escape special characters like dots and parentheses, using greedy quantifiers when you need lazy ones, and missing anchors like ^ and $. Paste your pattern into freeregextester.app to see exactly what it matches and refine it step by step.</div>
+    </details>
+
+    <details>
+      <summary>What is the difference between greedy and lazy matching?</summary>
+      <div class="faq-answer">Greedy quantifiers (*, +) match as much text as possible. Lazy quantifiers (*?, +?) match as little as possible. For example, given the text &lt;b&gt;bold&lt;/b&gt;, the greedy pattern &lt;.*&gt; matches the entire string, while &lt;.*?&gt; matches just &lt;b&gt; and &lt;/b&gt; separately.</div>
+    </details>
+
+    <details>
+      <summary>Can I test regex online without installing anything?</summary>
+      <div class="faq-answer">Yes. freeregextester.app runs entirely in your browser with zero installation. Type a pattern, paste test text, and see results instantly. It works offline as a PWA and never sends your data to any server.</div>
+    </details>
+  </section>
+
+  <div class="cross-links">
+    <h3>More Free Tools</h3>
+    <a href="https://freejsonformatter.app">Free JSON Formatter</a>
+    <a href="https://freebase64.app">Free Base64 Encoder</a>
+    <a href="https://freecodebeautify.app">Free Code Beautifier</a>
+  </div>
+</main>
+
+<div class="suite-badge">
+  <span class="full">by freesuite.app</span>
+  <span class="short">freesuite.app</span>
+</div>
+
+<footer>
+  &copy; freeregextester.app
+  <div class="more-tools-placeholder"></div>
+</footer>
+
+<script>
+(function() {
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const stored = localStorage.getItem('suite_theme');
+  if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    html.classList.add('dark');
+  }
+  toggle.addEventListener('click', function() {
+    html.classList.toggle('dark');
+    localStorage.setItem('suite_theme', html.classList.contains('dark') ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>

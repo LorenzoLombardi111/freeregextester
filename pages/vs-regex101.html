@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>freeregextester.app vs regex101 — Free Regex Tester Comparison</title>
+<meta name="description" content="Compare freeregextester.app vs regex101. See how both free regex testers stack up on privacy, speed, offline support, and features.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#faf9f6">
+<link rel="canonical" href="https://freeregextester.app/pages/vs-regex101.html">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<meta property="og:title" content="freeregextester.app vs regex101 — Free Regex Tester Comparison">
+<meta property="og:description" content="Compare freeregextester.app vs regex101. See how both free regex testers stack up on privacy, speed, offline support, and features.">
+<meta property="og:image" content="https://freeregextester.app/og-image.svg">
+<meta property="og:url" content="https://freeregextester.app/pages/vs-regex101.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="freeregextester.app vs regex101 — Free Regex Tester Comparison">
+<meta name="twitter:description" content="Compare freeregextester.app vs regex101. See how both free regex testers stack up on privacy, speed, offline support, and features.">
+<meta name="twitter:image" content="https://freeregextester.app/og-image.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "freeregextester.app vs regex101 — Free Regex Tester Comparison",
+  "description": "Compare freeregextester.app vs regex101. See how both free regex testers stack up on privacy, speed, offline support, and features.",
+  "author": {"@type": "Organization", "name": "freeregextester.app"},
+  "publisher": {"@type": "Organization", "name": "freeregextester.app"},
+  "mainEntityOfPage": "https://freeregextester.app/pages/vs-regex101.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is freeregextester.app really free compared to regex101?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both freeregextester.app and regex101 are free to use. However, freeregextester.app has zero ads, zero tracking, and no sign-up required, while regex101 displays advertisements and uses cookies for analytics."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does freeregextester.app work offline unlike regex101?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. freeregextester.app is a PWA that works fully offline after your first visit. regex101 requires an active internet connection because it processes patterns server-side."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which regex flavors does freeregextester.app support vs regex101?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "freeregextester.app uses the JavaScript regex engine natively in your browser. regex101 supports multiple flavors including PCRE, Python, and Go. If you primarily work with JavaScript, freeregextester.app gives you the most accurate results."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is freeregextester.app faster than regex101?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "freeregextester.app processes everything locally in your browser, so matching is instant with zero network latency. regex101 sends patterns to a server for processing, which can introduce delay depending on your connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does regex101 track my data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "regex101 uses cookies and analytics to track usage. freeregextester.app has zero tracking, zero cookies, and zero server calls. Your regex patterns never leave your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use capture groups in both tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both freeregextester.app and regex101 support capture groups with real-time highlighting. freeregextester.app displays capture group matches inline as you type your pattern."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeregextester.app/"},
+    {"@type": "ListItem", "position": 2, "name": "freeregextester.app vs regex101", "item": "https://freeregextester.app/pages/vs-regex101.html"}
+  ]
+}
+</script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf9f6;
+  --surface: #f4f2ee;
+  --border: #e8e4dd;
+  --text-primary: #1a1917;
+  --text-secondary: #6b6760;
+  --text-muted: #9e9b96;
+  --accent: #C49A2A;
+  --accent-hover: #A8831F;
+  --accent-text: #ffffff;
+  --destructive: #c0392b;
+  --success: #27ae60;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+}
+
+html.dark {
+  --bg: #141412;
+  --surface: #1e1c1a;
+  --border: #2e2b27;
+  --text-primary: #f0ede8;
+  --text-secondary: #9e9b96;
+  --text-muted: #6b6760;
+  --accent: #D4A835;
+  --accent-hover: #C49A2A;
+  --accent-text: #ffffff;
+  --success: #2ecc71;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: "Lora", serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle .sun, html.dark .theme-toggle .moon { display: inline; }
+.theme-toggle .moon, html.dark .theme-toggle .sun { display: none; }
+html.dark .theme-toggle .moon { display: inline; }
+
+.breadcrumb {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 12px 24px;
+}
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 32px 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+}
+.comparison-table th,
+.comparison-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.comparison-table th {
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.comparison-table td {
+  color: var(--text-secondary);
+}
+.comparison-table tr:hover td {
+  background: var(--surface);
+}
+.comparison-table .winner {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.cta-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  text-align: center;
+  margin: 48px 0;
+}
+.cta-box h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+.cta-box p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.cta-btn:hover { background: var(--accent-hover); }
+
+.faq-section { margin-top: 48px; }
+.faq-section details {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.faq-section summary {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-section summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+.faq-section details[open] summary::after {
+  content: "\2212";
+}
+.faq-section summary::-webkit-details-marker { display: none; }
+.faq-section .faq-answer {
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.cross-links {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.cross-links h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.cross-links a {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 20px;
+  margin-bottom: 8px;
+}
+.cross-links a:hover { text-decoration: underline; }
+
+.suite-badge {
+  position: fixed;
+  bottom: 40px;
+  right: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  z-index: 90;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  header { padding: 0 16px; }
+  main { padding: 24px 16px 64px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; }
+  .comparison-table { font-size: 12px; }
+  .comparison-table th, .comparison-table td { padding: 8px 10px; }
+  .cta-box { padding: 24px 16px; }
+  .suite-badge span.full { display: none; }
+  .suite-badge span.short { display: inline; }
+}
+@media (min-width: 769px) {
+  .suite-badge span.short { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="brand">freeregextester.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <span class="sun">&#9788;</span>
+    <span class="moon">&#9790;</span>
+  </button>
+</header>
+
+<nav class="breadcrumb">
+  <a href="/">Home</a> &rsaquo; freeregextester.app vs regex101
+</nav>
+
+<main>
+  <h1>freeregextester.app vs regex101 — Which Free Regex Tester Is Better?</h1>
+
+  <p>Choosing the right regex tester matters for your workflow. Both freeregextester.app and regex101 let you build and test regular expressions for free, but they differ significantly in privacy, performance, and user experience. This comparison breaks down every important feature so you can pick the right tool.</p>
+
+  <p>freeregextester.app runs entirely in your browser with zero tracking. regex101 is a well-known regex tool that processes patterns server-side and uses cookies for analytics. If privacy and speed are priorities, freeregextester.app is the clear winner.</p>
+
+  <h2>How does freeregextester.app compare to regex101?</h2>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>freeregextester.app</th>
+        <th>regex101</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Price</td>
+        <td class="winner">Free</td>
+        <td>Free</td>
+      </tr>
+      <tr>
+        <td>Ads</td>
+        <td class="winner">None</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Privacy</td>
+        <td class="winner">Zero tracking</td>
+        <td>Uses cookies/analytics</td>
+      </tr>
+      <tr>
+        <td>Offline support</td>
+        <td class="winner">Yes (PWA)</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Regex flavors</td>
+        <td>JavaScript</td>
+        <td class="winner">Multiple (PCRE, Python, Go)</td>
+      </tr>
+      <tr>
+        <td>Match highlighting</td>
+        <td>Real-time</td>
+        <td>Real-time</td>
+      </tr>
+      <tr>
+        <td>Capture groups</td>
+        <td>Yes</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Sign-up required</td>
+        <td class="winner">No</td>
+        <td>Optional</td>
+      </tr>
+      <tr>
+        <td>Speed</td>
+        <td class="winner">Instant (local)</td>
+        <td>Server-side</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Why choose freeregextester.app over regex101?</h2>
+
+  <p>If you work primarily with JavaScript, freeregextester.app gives you the most accurate regex results because it uses your browser's native JavaScript engine. There is no translation layer or server roundtrip. Your patterns never leave your device, which matters when you are testing regex against sensitive data like API keys, user emails, or internal logs.</p>
+
+  <p>regex101 is a solid tool with multi-language support, but that comes with trade-offs: advertisements, analytics tracking, and a dependency on internet connectivity. freeregextester.app eliminates all of those concerns while delivering instant, local pattern matching.</p>
+
+  <h2>When is regex101 the better choice?</h2>
+
+  <p>If you need to test patterns in PCRE, Python, or Go flavors, regex101 offers that flexibility. Its explanation feature breaks down complex patterns into human-readable descriptions, which can be helpful for learning. However, for pure JavaScript regex work, freeregextester.app is faster, more private, and completely ad-free.</p>
+
+  <div class="cta-box">
+    <h3>Try freeregextester.app now</h3>
+    <p>Test regex patterns instantly in your browser. No sign-up, no ads, no tracking.</p>
+    <a href="/" class="cta-btn">Open Regex Tester</a>
+  </div>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Is freeregextester.app really free compared to regex101?</summary>
+      <div class="faq-answer">Yes. Both freeregextester.app and regex101 are free to use. However, freeregextester.app has zero ads, zero tracking, and no sign-up required, while regex101 displays advertisements and uses cookies for analytics.</div>
+    </details>
+
+    <details>
+      <summary>Does freeregextester.app work offline unlike regex101?</summary>
+      <div class="faq-answer">Yes. freeregextester.app is a PWA that works fully offline after your first visit. regex101 requires an active internet connection because it processes patterns server-side.</div>
+    </details>
+
+    <details>
+      <summary>Which regex flavors does freeregextester.app support vs regex101?</summary>
+      <div class="faq-answer">freeregextester.app uses the JavaScript regex engine natively in your browser. regex101 supports multiple flavors including PCRE, Python, and Go. If you primarily work with JavaScript, freeregextester.app gives you the most accurate results.</div>
+    </details>
+
+    <details>
+      <summary>Is freeregextester.app faster than regex101?</summary>
+      <div class="faq-answer">freeregextester.app processes everything locally in your browser, so matching is instant with zero network latency. regex101 sends patterns to a server for processing, which can introduce delay depending on your connection.</div>
+    </details>
+
+    <details>
+      <summary>Does regex101 track my data?</summary>
+      <div class="faq-answer">regex101 uses cookies and analytics to track usage. freeregextester.app has zero tracking, zero cookies, and zero server calls. Your regex patterns never leave your browser.</div>
+    </details>
+
+    <details>
+      <summary>Can I use capture groups in both tools?</summary>
+      <div class="faq-answer">Yes. Both freeregextester.app and regex101 support capture groups with real-time highlighting. freeregextester.app displays capture group matches inline as you type your pattern.</div>
+    </details>
+  </section>
+
+  <div class="cross-links">
+    <h3>More Free Tools</h3>
+    <a href="https://freejsonformatter.app">Free JSON Formatter</a>
+    <a href="https://freebase64.app">Free Base64 Encoder</a>
+    <a href="https://freecodebeautify.app">Free Code Beautifier</a>
+  </div>
+</main>
+
+<div class="suite-badge">
+  <span class="full">by freesuite.app</span>
+  <span class="short">freesuite.app</span>
+</div>
+
+<footer>
+  &copy; freeregextester.app
+  <div class="more-tools-placeholder"></div>
+</footer>
+
+<script>
+(function() {
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const stored = localStorage.getItem('suite_theme');
+  if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    html.classList.add('dark');
+  }
+  toggle.addEventListener('click', function() {
+    html.classList.toggle('dark');
+    localStorage.setItem('suite_theme', html.classList.contains('dark') ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>

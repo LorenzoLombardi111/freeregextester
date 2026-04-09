@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>freeregextester.app vs Regexr — Free Regex Tester Comparison</title>
+<meta name="description" content="Compare freeregextester.app vs Regexr. An honest look at UI, privacy, offline support, and features in both free regex testers.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#faf9f6">
+<link rel="canonical" href="https://freeregextester.app/pages/vs-regexr.html">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
+
+<meta property="og:title" content="freeregextester.app vs Regexr — Free Regex Tester Comparison">
+<meta property="og:description" content="Compare freeregextester.app vs Regexr. An honest look at UI, privacy, offline support, and features in both free regex testers.">
+<meta property="og:image" content="https://freeregextester.app/og-image.svg">
+<meta property="og:url" content="https://freeregextester.app/pages/vs-regexr.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="freeregextester.app vs Regexr — Free Regex Tester Comparison">
+<meta name="twitter:description" content="Compare freeregextester.app vs Regexr. An honest look at UI, privacy, offline support, and features in both free regex testers.">
+<meta name="twitter:image" content="https://freeregextester.app/og-image.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "freeregextester.app vs Regexr — Free Regex Tester Comparison",
+  "description": "Compare freeregextester.app vs Regexr. An honest look at UI, privacy, offline support, and features in both free regex testers.",
+  "author": {"@type": "Organization", "name": "freeregextester.app"},
+  "publisher": {"@type": "Organization", "name": "freeregextester.app"},
+  "mainEntityOfPage": "https://freeregextester.app/pages/vs-regexr.html"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which has a cleaner UI, freeregextester.app or Regexr?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "freeregextester.app has a minimal, distraction-free interface focused purely on regex testing. Regexr packs more features into its UI, which can feel cluttered for users who just want to test a pattern quickly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Regexr track my activity?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regexr uses analytics to track user activity. freeregextester.app has zero tracking, zero cookies, and zero server calls. Everything stays in your browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use freeregextester.app offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. freeregextester.app is a progressive web app that works fully offline after your first visit. Regexr requires an internet connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Regexr have a community pattern library?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Regexr offers community-submitted patterns. freeregextester.app provides a quick reference panel with common patterns instead, keeping the experience focused and private."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does freeregextester.app explain regex patterns like Regexr?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Regexr has a built-in pattern explanation feature. freeregextester.app focuses on fast testing with real-time match highlighting and capture group display rather than pattern explanation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to sign up for either tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "freeregextester.app requires no sign-up at all. Regexr offers optional sign-up for saving patterns, but the core tool is usable without an account."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://freeregextester.app/"},
+    {"@type": "ListItem", "position": 2, "name": "freeregextester.app vs Regexr", "item": "https://freeregextester.app/pages/vs-regexr.html"}
+  ]
+}
+</script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf9f6;
+  --surface: #f4f2ee;
+  --border: #e8e4dd;
+  --text-primary: #1a1917;
+  --text-secondary: #6b6760;
+  --text-muted: #9e9b96;
+  --accent: #C49A2A;
+  --accent-hover: #A8831F;
+  --accent-text: #ffffff;
+  --destructive: #c0392b;
+  --success: #27ae60;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+}
+
+html.dark {
+  --bg: #141412;
+  --surface: #1e1c1a;
+  --border: #2e2b27;
+  --text-primary: #f0ede8;
+  --text-secondary: #9e9b96;
+  --text-muted: #6b6760;
+  --accent: #D4A835;
+  --accent-hover: #C49A2A;
+  --accent-text: #ffffff;
+  --success: #2ecc71;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 2px 8px rgba(0,0,0,0.2);
+}
+
+body {
+  font-family: "Lora", serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg);
+}
+
+header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.brand {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.theme-toggle:hover { border-color: var(--accent); }
+.theme-toggle .sun, html.dark .theme-toggle .moon { display: inline; }
+.theme-toggle .moon, html.dark .theme-toggle .sun { display: none; }
+html.dark .theme-toggle .moon { display: inline; }
+
+.breadcrumb {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 12px 24px;
+}
+.breadcrumb a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+h2 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-top: 48px;
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 32px 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+}
+.comparison-table th,
+.comparison-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.comparison-table th {
+  background: var(--surface);
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.comparison-table td {
+  color: var(--text-secondary);
+}
+.comparison-table tr:hover td {
+  background: var(--surface);
+}
+.comparison-table .winner {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.cta-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 32px;
+  text-align: center;
+  margin: 48px 0;
+}
+.cta-box h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+.cta-box p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: var(--text-secondary);
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+.cta-btn:hover { background: var(--accent-hover); }
+
+.faq-section { margin-top: 48px; }
+.faq-section details {
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+.faq-section summary {
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.faq-section summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: all 0.15s ease;
+}
+.faq-section details[open] summary::after {
+  content: "\2212";
+}
+.faq-section summary::-webkit-details-marker { display: none; }
+.faq-section .faq-answer {
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.cross-links {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.cross-links h3 {
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.cross-links a {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 20px;
+  margin-bottom: 8px;
+}
+.cross-links a:hover { text-decoration: underline; }
+
+.suite-badge {
+  position: fixed;
+  bottom: 40px;
+  right: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-muted);
+  z-index: 90;
+}
+
+footer {
+  text-align: center;
+  padding: 24px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+  header { padding: 0 16px; }
+  main { padding: 24px 16px 64px; }
+  h1 { font-size: 24px; }
+  h2 { font-size: 18px; }
+  .comparison-table { font-size: 12px; }
+  .comparison-table th, .comparison-table td { padding: 8px 10px; }
+  .cta-box { padding: 24px 16px; }
+  .suite-badge span.full { display: none; }
+  .suite-badge span.short { display: inline; }
+}
+@media (min-width: 769px) {
+  .suite-badge span.short { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="/" class="brand">freeregextester.app</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+    <span class="sun">&#9788;</span>
+    <span class="moon">&#9790;</span>
+  </button>
+</header>
+
+<nav class="breadcrumb">
+  <a href="/">Home</a> &rsaquo; freeregextester.app vs Regexr
+</nav>
+
+<main>
+  <h1>freeregextester.app vs Regexr — Honest Feature Comparison</h1>
+
+  <p>Both freeregextester.app and Regexr are free browser-based regex testers, but they take different approaches. freeregextester.app prioritizes a clean, minimal interface with zero tracking, while Regexr offers more built-in features like pattern explanation and a community library. This comparison helps you decide which fits your workflow best.</p>
+
+  <p>If you value privacy and a distraction-free experience, freeregextester.app is built for you. If you want a feature-rich environment with community patterns and explanations, Regexr has those extras. Here is how they compare side by side.</p>
+
+  <h2>How does freeregextester.app compare to Regexr?</h2>
+
+  <table class="comparison-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>freeregextester.app</th>
+        <th>Regexr</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Price</td>
+        <td>Free</td>
+        <td>Free</td>
+      </tr>
+      <tr>
+        <td>UI design</td>
+        <td class="winner">Clean, minimal</td>
+        <td>Feature-heavy</td>
+      </tr>
+      <tr>
+        <td>Privacy</td>
+        <td class="winner">Zero tracking</td>
+        <td>Has analytics</td>
+      </tr>
+      <tr>
+        <td>Offline support</td>
+        <td class="winner">Yes (PWA)</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Pattern library</td>
+        <td>Quick reference</td>
+        <td class="winner">Community patterns</td>
+      </tr>
+      <tr>
+        <td>Explain feature</td>
+        <td>No</td>
+        <td class="winner">Yes</td>
+      </tr>
+      <tr>
+        <td>Speed</td>
+        <td>Instant</td>
+        <td>Instant</td>
+      </tr>
+      <tr>
+        <td>Sign-up required</td>
+        <td class="winner">No</td>
+        <td>Optional</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Why pick freeregextester.app over Regexr?</h2>
+
+  <p>freeregextester.app was designed for developers who want to test regex patterns quickly without distractions. The interface loads instantly, works offline, and never sends your data to any server. There are no ads, no account prompts, and no analytics scripts running in the background.</p>
+
+  <p>For JavaScript developers, freeregextester.app uses your browser's native regex engine, giving you exact results for production code. The minimal UI means less cognitive load when you are debugging a complex pattern.</p>
+
+  <h2>When is Regexr the better choice?</h2>
+
+  <p>Regexr shines when you are learning regex for the first time. Its explain feature breaks down each part of a pattern into plain English, and the community pattern library gives you pre-built expressions for common tasks. If you need these learning-oriented features, Regexr is worth considering.</p>
+
+  <p>However, once you are comfortable writing regex, the extra UI elements in Regexr can slow you down. freeregextester.app strips everything back to the essentials: pattern input, test string, instant results.</p>
+
+  <div class="cta-box">
+    <h3>Test regex patterns in seconds</h3>
+    <p>No sign-up, no ads, no tracking. Just open freeregextester.app and start matching.</p>
+    <a href="/" class="cta-btn">Open Regex Tester</a>
+  </div>
+
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+      <summary>Which has a cleaner UI, freeregextester.app or Regexr?</summary>
+      <div class="faq-answer">freeregextester.app has a minimal, distraction-free interface focused purely on regex testing. Regexr packs more features into its UI, which can feel cluttered for users who just want to test a pattern quickly.</div>
+    </details>
+
+    <details>
+      <summary>Does Regexr track my activity?</summary>
+      <div class="faq-answer">Regexr uses analytics to track user activity. freeregextester.app has zero tracking, zero cookies, and zero server calls. Everything stays in your browser.</div>
+    </details>
+
+    <details>
+      <summary>Can I use freeregextester.app offline?</summary>
+      <div class="faq-answer">Yes. freeregextester.app is a progressive web app that works fully offline after your first visit. Regexr requires an internet connection.</div>
+    </details>
+
+    <details>
+      <summary>Does Regexr have a community pattern library?</summary>
+      <div class="faq-answer">Yes. Regexr offers community-submitted patterns. freeregextester.app provides a quick reference panel with common patterns instead, keeping the experience focused and private.</div>
+    </details>
+
+    <details>
+      <summary>Does freeregextester.app explain regex patterns like Regexr?</summary>
+      <div class="faq-answer">Regexr has a built-in pattern explanation feature. freeregextester.app focuses on fast testing with real-time match highlighting and capture group display rather than pattern explanation.</div>
+    </details>
+
+    <details>
+      <summary>Do I need to sign up for either tool?</summary>
+      <div class="faq-answer">freeregextester.app requires no sign-up at all. Regexr offers optional sign-up for saving patterns, but the core tool is usable without an account.</div>
+    </details>
+  </section>
+
+  <div class="cross-links">
+    <h3>More Free Tools</h3>
+    <a href="https://freejsonformatter.app">Free JSON Formatter</a>
+    <a href="https://freebase64.app">Free Base64 Encoder</a>
+    <a href="https://freecodebeautify.app">Free Code Beautifier</a>
+  </div>
+</main>
+
+<div class="suite-badge">
+  <span class="full">by freesuite.app</span>
+  <span class="short">freesuite.app</span>
+</div>
+
+<footer>
+  &copy; freeregextester.app
+  <div class="more-tools-placeholder"></div>
+</footer>
+
+<script>
+(function() {
+  const toggle = document.getElementById('themeToggle');
+  const html = document.documentElement;
+  const stored = localStorage.getItem('suite_theme');
+  if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    html.classList.add('dark');
+  }
+  toggle.addEventListener('click', function() {
+    html.classList.toggle('dark');
+    localStorage.setItem('suite_theme', html.classList.contains('dark') ? 'dark' : 'light');
+  });
+})();
+</script>
+</body>
+</html>
